@@ -13,10 +13,12 @@ flannel:
   image:
     repository: ghcr.io/flannel-io/flannel
     tag: v0.28.2
+    pullPolicy: IfNotPresent
   flannel_cni:
     image:
       repository: ghcr.io/flannel-io/flannel-cni-plugin
       tag: v1.9.0-flannel1
+      pullPolicy: IfNotPresent
   # cniBinDir is the directory to which the flannel CNI binary is installed.
   cniBinDir: "/opt/cni/bin"
   # cniConfDir is the directory where the CNI configuration is located.
@@ -102,3 +104,4 @@ netpol:
   image:
     repository: registry.k8s.io/networking/kube-network-policies
     tag: v1.0.0
+    pullPolicy: IfNotPresent

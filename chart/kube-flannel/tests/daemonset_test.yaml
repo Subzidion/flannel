@@ -82,3 +82,30 @@ tests:
       - equal:
           path: spec.template.spec.nodeSelector["eks.amazonaws.com/compute-type"]
           value: hybrid
+
+  - it: should use IfNotPresent as the default imagePullPolicy
+    asserts:
+      - equal:
+          path: spec.template.spec.initContainers[0].imagePullPolicy
+          value: IfNotPresent
+      - equal:
+          path: spec.template.spec.initContainers[1].imagePullPolicy
+          value: IfNotPresent
+      - equal:
+          path: spec.template.spec.containers[0].imagePullPolicy
+          value: IfNotPresent
+
+  - it: should override imagePullPolicy for flannel containers
+    set:
+      flannel.image.pullPolicy: Never
+      flannel.flannel_cni.image.pullPolicy: Never
+    asserts:
+      - equal:
+          path: spec.template.spec.initContainers[0].imagePullPolicy
+          value: Never
+      - equal:
+          path: spec.template.spec.initContainers[1].imagePullPolicy
+          value: Never
+      - equal:
+          path: spec.template.spec.containers[0].imagePullPolicy
+          value: Never
