@@ -192,9 +192,8 @@ release-manifest:
 
 release-helm:
 	sed -i '0,/^    tag: .*/s//    tag: $(TAG)/' ./chart/kube-flannel/values.yaml
-	helm package ./chart/kube-flannel/ --destination chart/ --version $(TAG) --app-version $(TAG)
-	cp chart/flannel-$(TAG).tgz dist/flannel.tgz
-	mv chart/flannel-$(TAG).tgz chart/flannel.tgz
+	helm package ./chart/kube-flannel/ --destination chart/ --version $(TAG:v%=%) --app-version $(TAG)
+	cp chart/flannel-$(TAG:v%=%).tgz dist/flannel-$(TAG:v%=%).tgz
 	wget https://flannel-io.github.io/flannel/index.yaml -O chart/index.yaml
 	helm repo index --merge chart/index.yaml --url https://github.com/flannel-io/flannel/releases/download/$(TAG)/ chart/
 

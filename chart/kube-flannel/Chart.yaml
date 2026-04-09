@@ -6,4 +6,4 @@ keywords:
 name: flannel
 sources:
 - https://github.com/flannel-io/flannel
-version: v0.28.2
+version: 0.28.2
