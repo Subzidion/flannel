@@ -1,4 +1,7 @@
 ---
+# Override the namespace for all resources. Defaults to the Helm release namespace.
+namespaceOverride: ""
+
 global:
   imagePullSecrets:
 # - name: "a-secret-name"

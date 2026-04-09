@@ -48,4 +48,4 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: flannel
-  namespace: {{ .Release.Namespace }}
+  namespace: {{ .Values.namespaceOverride | default .Release.Namespace }}

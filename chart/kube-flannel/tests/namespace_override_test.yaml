@@ -1,0 +1,50 @@
+suite: test namespaceOverride
+templates:
+  - config.yaml
+  - daemonset.yaml
+  - rbac.yaml
+  - serviceaccount.yaml
+tests:
+  - it: should use the release namespace by default
+    template: daemonset.yaml
+    asserts:
+      - equal:
+          path: metadata.namespace
+          value: NAMESPACE
+
+  - it: should use namespaceOverride when set
+    set:
+      namespaceOverride: custom-namespace
+    template: daemonset.yaml
+    asserts:
+      - equal:
+          path: metadata.namespace
+          value: custom-namespace
+
+  - it: should apply namespaceOverride to the configmap
+    set:
+      namespaceOverride: custom-namespace
+    template: config.yaml
+    asserts:
+      - equal:
+          path: metadata.namespace
+          value: custom-namespace
+
+  - it: should apply namespaceOverride to the serviceaccount
+    set:
+      namespaceOverride: custom-namespace
+    template: serviceaccount.yaml
+    asserts:
+      - equal:
+          path: metadata.namespace
+          value: custom-namespace
+
+  - it: should apply namespaceOverride to the clusterrolebinding subject
+    set:
+      namespaceOverride: custom-namespace
+    template: rbac.yaml
+    documentIndex: 1
+    asserts:
+      - equal:
+          path: subjects[0].namespace
+          value: custom-namespace
